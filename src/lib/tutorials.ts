@@ -88,7 +88,12 @@ export const TUTORIAL_SECTIONS: TutorialSection[] = [
         src: "/tutorials/punt-settings.mp4",
         poster: "/tutorials/punt-settings.jpg",
       },
-      { title: "Game charting", description: "Chart punts on game day with net, returns and the live punt chart." },
+      {
+        title: "Punt Game Stats",
+        description: "Chart game punts from film: line of scrimmage, landing spot, returns, touchbacks, net and the punt chart.",
+        src: "/tutorials/punt-game-stats.mp4",
+        poster: "/tutorials/punt-game-stats.jpg",
+      },
       { title: "Charting games", description: "Line Golf, Punt Battle and the Big Ball Calculator." },
     ],
   },
