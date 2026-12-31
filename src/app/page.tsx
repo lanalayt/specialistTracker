@@ -44,11 +44,12 @@ const SLIDES: Slide[] = [
   },
 ];
 
+// `tutorials` is the matching section id in src/lib/tutorials.ts.
 const PHASES = [
-  { title: "Field Goals", img: "/kicker-fg.png", stat: "Make % by distance & hash" },
-  { title: "Punting", img: "/punter.png", stat: "Gross, hang time & punt type" },
-  { title: "Kickoffs", img: "/kickoff-kicker.png", stat: "Depth, hang & placement" },
-  { title: "Long Snap", img: "/snapper.png", stat: "Snap times & accuracy" },
+  { title: "Field Goals", img: "/kicker-fg.png", stat: "Make % by distance & hash", tutorials: "fg-kicking" },
+  { title: "Punting", img: "/punter.png", stat: "Gross, hang time & punt type", tutorials: "punting" },
+  { title: "Kickoffs", img: "/kickoff-kicker.png", stat: "Depth, hang & placement", tutorials: "kickoff" },
+  { title: "Long Snap", img: "/snapper.png", stat: "Snap times & accuracy", tutorials: "snapping" },
 ];
 
 // Faint yard lines behind the hero.
@@ -142,9 +143,10 @@ export default function LandingPage() {
           </h2>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PHASES.map((p) => (
-              <div
+              <Link
                 key={p.title}
-                className="group relative overflow-hidden rounded-card border border-border p-6 pt-8 transition hover:-translate-y-1"
+                href={`/tutorials#${p.tutorials}`}
+                className="group relative block overflow-hidden rounded-card border border-border p-6 pt-8 transition hover:-translate-y-1"
                 style={{ background: "linear-gradient(180deg, var(--surface-2), var(--bg))" }}
               >
                 <div
@@ -161,7 +163,8 @@ export default function LandingPage() {
                 </div>
                 <h3 className="mt-6 text-2xl font-black uppercase tracking-tight">{p.title}</h3>
                 <p className="mt-1 text-sm text-muted">{p.stat}</p>
-              </div>
+                <p className="mt-4 text-sm font-semibold text-accent group-hover:underline">Watch tutorials →</p>
+              </Link>
             ))}
           </div>
         </div>
