@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IntroVideo } from "@/components/landing/IntroVideo";
 import { ScreenshotCarousel, type Slide } from "@/components/landing/ScreenshotCarousel";
 
 // Public landing page. Logged-in visitors are sent straight to /dashboard by
@@ -97,6 +98,11 @@ export default function LandingPage() {
         {/* App showcase */}
         <div className="relative mt-6 sm:mt-8">
           <ScreenshotCarousel slides={SLIDES} />
+        </div>
+
+        {/* Intro video */}
+        <div className="relative mx-auto mt-16 max-w-5xl sm:mt-20">
+          <IntroVideo src="/landing/intro.mp4" poster="/landing/intro-poster.jpg" />
         </div>
 
         <div className="relative mx-auto flex max-w-5xl flex-col items-center pb-24 pt-20 text-center">
